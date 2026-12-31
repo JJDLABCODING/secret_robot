@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1100" width="1500" height="1100" font-family="Malgun Gothic,sans-serif" fill="#26323d">
+<defs>
+<g id="S"><rect x="-1.6" y="-1.4" width="3.2" height="2.8" rx=".3" fill="#6d7c89" stroke="#fff" stroke-width=".15"/></g>
+<g id="half">
+<path d="M3.1,22.8V3.5M6.9,22.8V3.5" stroke="#34506b" stroke-width=".5"/>
+<rect x="1" y=".5" width="8" height="1.1" fill="#34506b"/><rect x="1.4" y="0" width="1.6" height=".6" fill="#d23f3f"/><rect x="7" y="0" width="1.6" height=".6" fill="#d23f3f"/>
+<path d="M12.6,43L14,33L14.5,24" fill="none" stroke="#34506b" stroke-width=".8"/>
+<path d="M5.7,28V47.5" stroke="#34506b" stroke-width=".8"/>
+<use xlink:href="#S" x="5" y="25.8"/><use xlink:href="#S" x="5" y="22.8"/><use xlink:href="#S" x="5" y="13"/><use xlink:href="#S" x="5" y="3.6"/>
+<use xlink:href="#S" x="8.8" y="43"/><use xlink:href="#S" x="12.6" y="43"/><use xlink:href="#S" x="14" y="33"/></g>
+</defs>
+<rect width="1500" height="1100" fill="#fff"/>
+<text x="50" y="52" font-size="28" font-weight="bold">내부 골격과 부품 배치안</text>
+<text x="50" y="82" font-size="16" fill="#5b6873">몸통 30cm, 전체 키 약 64cm 기준. 부품 크기는 대략적이며 간섭은 CAD로 확인해야 합니다.</text>
+<path d="M70,1010H1000" stroke="#9aa6b0" stroke-width="2"/>
+<g transform="translate(310,1010) scale(14,-14)">
+<g fill="#f7f9fb" stroke="#aeb9c2" stroke-width=".18"><path d="M0,20.5C6.5,20.5 11,25 11,32C11,42 6.5,50.5 0,50.5C-6.5,50.5 -11,42 -11,32C-11,25 -6.5,20.5 0,20.5Z"/><path d="M-7.5,56.5A7.5,7.5 0 0 0 7.5,56.5V55Q7.5,53.5 6,53.5H-6Q-7.5,53.5 -7.5,55Z"/></g>
+<use xlink:href="#half"/><use xlink:href="#half" transform="scale(-1,1)"/>
+<path d="M-7.5,28H7.5M-7.2,43H7.2M-5.7,47.5H5.7" stroke="#34506b" stroke-width=".8"/>
+<rect x="-1" y="47" width="2" height="7" fill="#e08a1e"/><use xlink:href="#S" y="55.4"/>
+<circle cy="59.6" r="1.7" fill="#7a4fc0"/>
+<rect x="-2.3" y="29" width="4.6" height="3.4" rx=".3" fill="#e2b714"/>
+<rect x="-4.5" y="33.8" width="9" height="1.3" fill="#c8602b"/><rect x="-4.5" y="36.6" width="9" height="1.3" fill="#1c9a6c"/><rect x="-4.5" y="39.4" width="9" height="1.5" fill="#2f6fd0"/>
+<rect x="-1.2" y="26.4" width="2.4" height="1.2" fill="#d23f3f"/>
+</g>
+<g transform="translate(790,1010) scale(14,-14)">
+<g fill="#f7f9fb" stroke="#aeb9c2" stroke-width=".18"><path d="M0,20.5C5.5,20.5 9,25 9,32C9,42 5.5,50.5 0,50.5C-5.5,50.5 -9,42 -9,32C-9,25 -5.5,20.5 0,20.5Z"/><path d="M-7.5,56.5A7.5,7.5 0 0 0 7.5,56.5V55Q7.5,53.5 6,53.5H-6Q-7.5,53.5 -7.5,55Z"/></g>
+<path d="M0,28V47.5M-6.5,28H6.5M-3,47.5H3" stroke="#34506b" stroke-width=".8"/>
+<path d="M0,22.8L5.5,13L0,3.5" stroke="#34506b" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<rect x="-5" y=".5" width="13" height="1.1" fill="#34506b"/><rect x="-4.6" y="0" width="1.6" height=".6" fill="#d23f3f"/><rect x="6" y="0" width="1.6" height=".6" fill="#d23f3f"/>
+<rect x="-6" y="24.4" width="5" height="2.8" rx=".3" fill="#6d7c89"/><use xlink:href="#S" y="22.8"/><use xlink:href="#S" x="5.5" y="13"/><use xlink:href="#S" y="3.6"/>
+<rect x="-1" y="47" width="2" height="7" fill="#e08a1e"/><use xlink:href="#S" y="55.4"/><use xlink:href="#S" y="43"/>
+<rect x="5.6" y="58" width="1.8" height="3.2" fill="#7a4fc0"/>
+<rect x="-6.5" y="29" width="13" height="3.4" rx=".3" fill="#e2b714"/>
+<rect x="-5" y="33.8" width="8" height="1.3" fill="#c8602b"/><rect x="-5" y="36.6" width="8" height="1.3" fill="#1c9a6c"/><rect x="-5" y="39.4" width="8" height="1.5" fill="#2f6fd0"/>
+<rect x="0" y="26.4" width="2.4" height="1.2" fill="#d23f3f"/>
+<rect x="-7.6" y="44.2" width="1.6" height="1.8" rx=".3" fill="#b01818"/>
+</g>
+<g stroke="#8b97a1" stroke-width="1.2" fill="none"><path d="M893,176H1040M807,260H1040M832,450H1040M832,489H1040M832,528H1040M881,582H1040M824,632H1040M867,828H1040M897,1006L960,960H1040M790,400L830,370H1040M684,380L640,340"/></g>
+<text x="636" y="330" font-size="16" text-anchor="middle">비상 정지</text>
+<g font-size="18" font-weight="bold"><text x="1050" y="182">카메라</text><text x="1050" y="266">헤드 승강부</text><text x="1050" y="376">어깨 빔 + 어깨 서보</text><text x="1050" y="456">메인 컴퓨터</text><text x="1050" y="495">실시간 제어 보드</text><text x="1050" y="534">전원 분배·강압</text><text x="1050" y="588">배터리</text><text x="1050" y="638">IMU (골반판 중앙)</text><text x="1050" y="834">무릎 서보</text><text x="1050" y="966">발바닥 하중 센서</text></g>
+<g font-size="15" fill="#5b6873"><text x="1050" y="204">헤드 앞면</text><text x="1050" y="398">골격 상단에 고정</text><text x="1050" y="660">골반판에 직접 고정</text><text x="1050" y="856">양쪽 판으로 축 지지</text><text x="1050" y="988">발마다 네 모서리에 1개씩</text></g>
+<g font-size="20" font-weight="bold" text-anchor="middle"><text x="310" y="1045">정면</text><text x="790" y="1045">측면 (오른쪽이 전방)</text></g>
+<g font-size="16"><rect x="1050" y="1030" width="18" height="18" fill="#34506b"/><text x="1076" y="1045">골격</text><rect x="1140" y="1030" width="18" height="18" fill="#6d7c89"/><text x="1166" y="1045">서보</text><rect x="1230" y="1030" width="18" height="18" fill="#f7f9fb" stroke="#aeb9c2"/><text x="1256" y="1045">외피</text></g>
+</svg>

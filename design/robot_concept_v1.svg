@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1130" width="1500" height="1130" font-family="Malgun Gothic,sans-serif" fill="#26323d">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1L9,5L0,9" fill="none" stroke="#5b6873" stroke-width="1.5"/></marker>
+<g id="P"><rect x="-1.5" y="-.8" width="3" height="1.6" rx=".3" fill="#1c9a6c"/></g>
+<g id="C"><circle r="1.05" fill="#1c9a6c" stroke="#fff" stroke-width=".2"/></g>
+<g id="R"><circle r="1.05" fill="#2f6fd0" stroke="#fff" stroke-width=".2"/></g>
+<g id="RS"><rect x="-1.5" y="-.8" width="3" height="1.6" rx=".3" fill="#2f6fd0"/></g>
+<g id="legF">
+<path d="M5,22.5V3.5" stroke="#8d9ba7" stroke-width="4.6" stroke-linecap="round"/><path d="M5,22.5V3.5" stroke="#e3e9ee" stroke-width="4.2" stroke-linecap="round"/>
+<rect x="1" y="0" width="8" height="1.6" rx=".6" fill="#bcc7d0" stroke="#7d8b97" stroke-width=".2"/></g>
+<g id="armF" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10,43H12.5L14,33L14.5,24" stroke="#8d9ba7" stroke-width="3.8"/><path d="M10,43H12.5L14,33L14.5,24" stroke="#e3e9ee" stroke-width="3.4"/></g>
+<g id="jF"><use xlink:href="#R" x="5" y="25.8"/><use xlink:href="#P" x="5" y="22.8"/><use xlink:href="#P" x="5" y="13"/><use xlink:href="#P" x="5" y="3.5"/><circle cx="5" cy="3.5" r="2" fill="none" stroke="#d23f3f" stroke-width=".28" stroke-dasharray=".7 .5"/>
+<use xlink:href="#P" x="9.6" y="43"/><use xlink:href="#R" x="12.6" y="43"/><use xlink:href="#P" x="14" y="33"/></g>
+</defs>
+<rect width="1500" height="1130" fill="#fff"/>
+<text x="50" y="52" font-size="28" font-weight="bold">이족 로봇 형태 개념도 (몸통 30cm 기준)</text>
+<text x="50" y="82" font-size="16" fill="#5b6873">몸통 높이 외의 치수는 모두 가정값이며, 간섭과 보행은 검증하지 않았습니다.</text>
+<path d="M190,1010H1330" stroke="#9aa6b0" stroke-width="2"/>
+<!-- front -->
+<g transform="translate(420,1010) scale(14,-14)">
+<use xlink:href="#legF"/><use xlink:href="#legF" transform="scale(-1,1)"/>
+<use xlink:href="#armF"/><use xlink:href="#armF" transform="scale(-1,1)"/>
+<rect x="-2" y="49" width="4" height="6" fill="#bcc7d0" stroke="#7d8b97" stroke-width=".2"/>
+<path d="M0,20.5C6.5,20.5 11,25 11,32C11,42 6.5,50.5 0,50.5C-6.5,50.5 -11,42 -11,32C-11,25 -6.5,20.5 0,20.5Z" fill="#f4f7f9" fill-opacity=".88" stroke="#7d8b97" stroke-width=".22"/>
+<path d="M-7.5,56.5A7.5,7.5 0 0 0 7.5,56.5V55Q7.5,53.5 6,53.5H-6Q-7.5,53.5 -7.5,55Z" fill="#f4f7f9" stroke="#7d8b97" stroke-width=".22"/>
+<circle cy="59.3" r="1.9" fill="#26323d"/><circle cy="59.3" r=".8" fill="#7fb2e8"/>
+<use xlink:href="#jF"/><use xlink:href="#jF" transform="scale(-1,1)"/>
+<use xlink:href="#P" y="55.4"/><rect x="-.8" y="51" width="1.6" height="2.3" rx=".3" fill="#e08a1e"/>
+</g>
+<!-- side -->
+<g transform="translate(1010,1010) scale(14,-14)">
+<rect x="-5" y="0" width="13" height="1.6" rx=".6" fill="#bcc7d0" stroke="#7d8b97" stroke-width=".2"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0,22.8L5.5,13L0,3.5" stroke="#8d9ba7" stroke-width="4.6"/><path d="M0,22.8L5.5,13L0,3.5" stroke="#e3e9ee" stroke-width="4.2"/></g>
+<rect x="-2" y="49" width="4" height="6" fill="#bcc7d0" stroke="#7d8b97" stroke-width=".2"/>
+<path d="M0,20.5C5.5,20.5 9,25 9,32C9,42 5.5,50.5 0,50.5C-5.5,50.5 -9,42 -9,32C-9,25 -5.5,20.5 0,20.5Z" fill="#f4f7f9" fill-opacity=".88" stroke="#7d8b97" stroke-width=".22"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0,43L-1.5,33L5,26" stroke="#8d9ba7" stroke-width="3.8"/><path d="M0,43L-1.5,33L5,26" stroke="#e3e9ee" stroke-width="3.4"/></g>
+<path d="M-7.5,56.5A7.5,7.5 0 0 0 7.5,56.5V55Q7.5,53.5 6,53.5H-6Q-7.5,53.5 -7.5,55Z" fill="#f4f7f9" stroke="#7d8b97" stroke-width=".22"/>
+<rect x="6" y="57.6" width="1.8" height="3.4" rx=".6" fill="#26323d"/>
+<use xlink:href="#C" y="55.4"/><rect x="-.8" y="51" width="1.6" height="2.3" rx=".3" fill="#e08a1e"/>
+<use xlink:href="#C" y="43"/><use xlink:href="#C" x="-1.5" y="33"/>
+<use xlink:href="#RS" y="25.8"/><use xlink:href="#C" y="22.8"/><use xlink:href="#C" x="5.5" y="13"/><use xlink:href="#C" y="3.5"/>
+<circle cy="3.5" r="2" fill="none" stroke="#d23f3f" stroke-width=".28" stroke-dasharray=".7 .5"/>
+</g>
+<!-- labels front -->
+<g stroke="#8b97a1" stroke-width="1.2" fill="none">
+<path d="M198,280H409M198,408H229M198,548H205M198,649H335M198,828H329M198,961H322"/>
+<path d="M1024,234H1222M1024,408H1222M1003,548H1222M1024,691H1222M1101,828H1222M1040,961H1222M1119,176H1222"/></g>
+<g font-size="17" text-anchor="end">
+<text x="190" y="278">헤드 승강</text><text x="190" y="300">+ 좌우 회전</text><text x="190" y="414">어깨 롤</text><text x="190" y="554">팔꿈치</text><text x="190" y="655">고관절 롤</text><text x="190" y="834">무릎</text><text x="190" y="958" fill="#d23f3f">발목 롤</text><text x="190" y="980" fill="#d23f3f">(추가 제안)</text></g>
+<g font-size="17"><text x="1230" y="182">단안 카메라</text><text x="1230" y="240">헤드 피치</text><text x="1230" y="414">어깨 피치</text><text x="1230" y="554">팔꿈치 피치</text><text x="1230" y="697">고관절 피치</text><text x="1230" y="834">무릎 피치</text><text x="1230" y="967">발목 피치</text></g>
+<!-- dims -->
+<g stroke="#5b6873" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"><path d="M690,303V723"/><path d="M765,114V1010"/><path d="M690,723V1010"/></g>
+<g stroke="#b5bfc7" stroke-width="1" stroke-dasharray="4 4"><path d="M430,303H700M430,723H700M430,114H775"/></g>
+<g font-size="17" font-weight="bold" text-anchor="middle"><g transform="translate(680,513) rotate(-90)"><text>몸통 30cm</text></g><g transform="translate(680,866) rotate(-90)"><text>지상고 약 20cm</text></g><g transform="translate(790,562) rotate(-90)"><text>전체 키 약 64cm</text></g></g>
+<g font-size="15" text-anchor="end" fill="#5b6873"><text x="985" y="775">대퇴 11cm</text><text x="985" y="895">정강이 11cm</text></g>
+<g font-size="20" font-weight="bold" text-anchor="middle"><text x="420" y="1045">정면도</text><text x="1010" y="1045">측면도 (오른쪽이 전방)</text></g>
+<g font-size="16"><rect x="330" y="1078" width="18" height="18" fill="#1c9a6c"/><text x="356" y="1093">피치 (y축)</text><rect x="470" y="1078" width="18" height="18" fill="#2f6fd0"/><text x="496" y="1093">롤 (x축)</text><rect x="600" y="1078" width="18" height="18" fill="#e08a1e"/><text x="626" y="1093">헤드 승강·요 (z축)</text><circle cx="819" cy="1087" r="10" fill="none" stroke="#d23f3f" stroke-width="3" stroke-dasharray="6 4"/><text x="838" y="1093">추가 제안: 발목 롤 (초판 17축에는 없음)</text></g>
+</svg>

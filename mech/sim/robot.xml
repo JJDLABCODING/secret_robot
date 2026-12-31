@@ -1,0 +1,297 @@
+<mujoco model="robot">
+  <compiler angle="radian" meshdir="assets"/>
+
+  <option integrator="implicitfast"/>
+
+  <size nkey="5"/>
+
+  <default>
+    <default class="robot">
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="PETG_GENERIC" rgba="0.878431 0.541176 0.235294 1"/>
+    <material name="PETG_GENERIC_eef1f4" rgba="0.933334 0.945098 0.956863 1"/>
+    <material name="PETG_GENERIC_4a7fb5" rgba="0.290196 0.498039 0.709804 1"/>
+    <mesh name="pelvis" content_type="model/stl" file="robot_pelvis.stl"/>
+    <mesh name="torso_shell" content_type="model/stl" file="robot_torso_shell.stl"/>
+    <mesh name="battery" content_type="model/stl" file="robot_battery.stl"/>
+    <mesh name="control_board" content_type="model/stl" file="robot_control_board.stl"/>
+    <mesh name="main_computer" content_type="model/stl" file="robot_main_computer.stl"/>
+    <mesh name="imu" content_type="model/stl" file="robot_imu.stl"/>
+    <mesh name="l_servo_hip_roll" content_type="model/stl" file="robot_l_servo_hip_roll.stl"/>
+    <mesh name="r_servo_hip_roll" content_type="model/stl" file="robot_r_servo_hip_roll.stl"/>
+    <mesh name="l_shoulder_mount" content_type="model/stl" file="robot_l_shoulder_mount.stl"/>
+    <mesh name="l_servo_shoulder_pitch" content_type="model/stl" file="robot_l_servo_shoulder_pitch.stl"/>
+    <mesh name="r_shoulder_mount" content_type="model/stl" file="robot_r_shoulder_mount.stl"/>
+    <mesh name="r_servo_shoulder_pitch" content_type="model/stl" file="robot_r_servo_shoulder_pitch.stl"/>
+    <mesh name="head_yaw_horn" content_type="model/stl" file="robot_head_yaw_horn.stl"/>
+    <mesh name="hip_bracket" content_type="model/stl" file="robot_hip_bracket.stl"/>
+    <mesh name="hip_roll_horn" content_type="model/stl" file="robot_hip_roll_horn.stl"/>
+    <mesh name="thigh_outer" content_type="model/stl" file="robot_thigh_outer.stl"/>
+    <mesh name="thigh_inner" content_type="model/stl" file="robot_thigh_inner.stl"/>
+    <mesh name="hip_pitch_idler" content_type="model/stl" file="robot_hip_pitch_idler.stl"/>
+    <mesh name="ankle_yoke" content_type="model/stl" file="robot_ankle_yoke.stl"/>
+    <mesh name="foot" content_type="model/stl" file="robot_foot.stl"/>
+    <mesh name="hip_bracket_2" content_type="model/stl" file="robot_hip_bracket_2.stl"/>
+    <mesh name="servo_hip_pitch" content_type="model/stl" file="robot_servo_hip_pitch.stl"/>
+    <mesh name="hip_roll_horn_2" content_type="model/stl" file="robot_hip_roll_horn_2.stl"/>
+    <mesh name="thigh_outer_2" content_type="model/stl" file="robot_thigh_outer_2.stl"/>
+    <mesh name="thigh_inner_2" content_type="model/stl" file="robot_thigh_inner_2.stl"/>
+    <mesh name="servo_knee" content_type="model/stl" file="robot_servo_knee.stl"/>
+    <mesh name="hip_pitch_horn" content_type="model/stl" file="robot_hip_pitch_horn.stl"/>
+    <mesh name="hip_pitch_idler_2" content_type="model/stl" file="robot_hip_pitch_idler_2.stl"/>
+    <mesh name="shin_outer" content_type="model/stl" file="robot_shin_outer.stl"/>
+    <mesh name="shin_inner" content_type="model/stl" file="robot_shin_inner.stl"/>
+    <mesh name="servo_ankle_pitch" content_type="model/stl" file="robot_servo_ankle_pitch.stl"/>
+    <mesh name="knee_horn" content_type="model/stl" file="robot_knee_horn.stl"/>
+    <mesh name="knee_idler" content_type="model/stl" file="robot_knee_idler.stl"/>
+    <mesh name="ankle_yoke_2" content_type="model/stl" file="robot_ankle_yoke_2.stl"/>
+    <mesh name="ankle_pitch_horn" content_type="model/stl" file="robot_ankle_pitch_horn.stl"/>
+    <mesh name="ankle_pitch_idler" content_type="model/stl" file="robot_ankle_pitch_idler.stl"/>
+    <mesh name="ankle_roll_horn" content_type="model/stl" file="robot_ankle_roll_horn.stl"/>
+    <mesh name="foot_2" content_type="model/stl" file="robot_foot_2.stl"/>
+    <mesh name="servo_ankle_roll" content_type="model/stl" file="robot_servo_ankle_roll.stl"/>
+    <mesh name="shoulder_bracket" content_type="model/stl" file="robot_shoulder_bracket.stl"/>
+    <mesh name="upper_arm" content_type="model/stl" file="robot_upper_arm.stl"/>
+    <mesh name="shoulder_roll_idler" content_type="model/stl" file="robot_shoulder_roll_idler.stl"/>
+    <mesh name="forearm" content_type="model/stl" file="robot_forearm.stl"/>
+    <mesh name="shoulder_bracket_2" content_type="model/stl" file="robot_shoulder_bracket_2.stl"/>
+    <mesh name="shoulder_pitch_horn" content_type="model/stl" file="robot_shoulder_pitch_horn.stl"/>
+    <mesh name="servo_shoulder_roll" content_type="model/stl" file="robot_servo_shoulder_roll.stl"/>
+    <mesh name="upper_arm_2" content_type="model/stl" file="robot_upper_arm_2.stl"/>
+    <mesh name="shoulder_roll_horn" content_type="model/stl" file="robot_shoulder_roll_horn.stl"/>
+    <mesh name="shoulder_roll_idler_2" content_type="model/stl" file="robot_shoulder_roll_idler_2.stl"/>
+    <mesh name="servo_elbow" content_type="model/stl" file="robot_servo_elbow.stl"/>
+    <mesh name="forearm_2" content_type="model/stl" file="robot_forearm_2.stl"/>
+    <mesh name="elbow_horn" content_type="model/stl" file="robot_elbow_horn.stl"/>
+    <mesh name="neck_frame" content_type="model/stl" file="robot_neck_frame.stl"/>
+    <mesh name="head_base" content_type="model/stl" file="robot_head_base.stl"/>
+    <mesh name="head_dome" content_type="model/stl" file="robot_head_dome.stl"/>
+    <mesh name="camera" content_type="model/stl" file="robot_camera.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="torso_link" childclass="robot" pos="-0.0126195 -1.31077e-09 0.207196">
+      <inertial pos="0 0 0" quat="0.941561 1.85203e-06 -0.336844 -5.03343e-06" mass="0.497964" diaginertia="0.000657856 0.000658578 0.000850185"/>
+      <joint name="robot" type="free"/>
+      <geom name="pelvis" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="pelvis"/>
+      <geom name="torso_shell" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" material="PETG_GENERIC_eef1f4" mesh="torso_shell"/>
+      <geom name="battery" class="visual" pos="0.0126195 1.31077e-09 0.0123345" quat="1 0 0 0" type="mesh" rgba="0.886275 0.717647 0.0784281 1" mesh="battery"/>
+      <geom name="control_board" class="visual" pos="0.00461955 1.31077e-09 0.0246345" quat="1 0 0 0" type="mesh" rgba="0.109802 0.603921 0.42353 1" mesh="control_board"/>
+      <geom name="main_computer" class="visual" pos="0.00461955 1.31077e-09 0.0301345" quat="1 0 0 0" type="mesh" rgba="0.184314 0.435294 0.815686 1" mesh="main_computer"/>
+      <geom name="imu" class="visual" pos="0.0366195 1.31077e-09 -0.00191554" quat="1 0 0 0" type="mesh" rgba="0.82353 0.24706 0.24706 1" mesh="imu"/>
+      <geom name="l_servo_hip_roll" class="visual" pos="-0.0229805 0.028 -0.0346955" quat="0 0.707107 0 0.707107" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_hip_roll"/>
+      <geom name="r_servo_hip_roll" class="visual" pos="0.0126195 -0.028 -0.207196" quat="1 0 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="r_servo_hip_roll"/>
+      <geom name="l_shoulder_mount" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="l_shoulder_mount"/>
+      <geom name="l_servo_shoulder_pitch" class="visual" pos="0.00561955 0.0415 0.0143045" quat="0.707107 -0.707107 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_shoulder_pitch"/>
+      <geom name="r_shoulder_mount" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="r_shoulder_mount"/>
+      <geom name="r_servo_shoulder_pitch" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="r_servo_shoulder_pitch"/>
+      <geom name="head_yaw_horn" class="visual" pos="-0.00338045 1.31077e-09 0.0627545" quat="0 0.707107 0.707107 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="head_yaw_horn"/>
+      <geom name="torso_box" size="0.0525 0.06 0.0575" pos="0.00511955 1.31077e-09 -0.0196955" type="box" contype="0" group="3" friction="0.4" mass="0"/>
+      <site name="imu"/>
+      <body name="l_hip_link" pos="0.0126195 0.028 -0.0346955" quat="0 0.707107 0 0.707107">
+        <inertial pos="0.00347318 9.43562e-06 -0.00207819" quat="0.999835 0.0003251 0.0181314 -0.00116441" mass="0.0647317" diaginertia="1.06979e-05 1.65246e-05 1.76519e-05"/>
+        <joint name="l_hip_roll" range="-0.436332 0.436332" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+        <geom name="hip_bracket" class="visual" pos="-0.012 0 0" quat="0 0.707107 0 0.707107" type="mesh" material="PETG_GENERIC" mesh="hip_bracket"/>
+        <geom name="servo_hip_pitch" class="visual" pos="-0.012 0 0" quat="0.707107 0.707107 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_hip_roll"/>
+        <geom name="hip_roll_horn" class="visual" pos="0 0 -0.0356" quat="1 0 0 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_roll_horn"/>
+        <body name="l_thigh_link" pos="-0.012 0 0" quat="0 0 -0.707107 -0.707107">
+          <inertial pos="0.0351424 3.11022e-11 -0.000451352" quat="0.706668 0.706668 -0.0249002 0.0249002" mass="0.0655139" diaginertia="1.19715e-05 2.41667e-05 2.98108e-05"/>
+          <joint name="l_hip_pitch" range="-0.523599 1.5708" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+          <geom name="thigh_outer" class="visual" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="thigh_outer"/>
+          <geom name="thigh_inner" class="visual" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="thigh_inner"/>
+          <geom name="servo_knee" class="visual" pos="0.055 0 0" quat="0 0 1 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_hip_roll"/>
+          <geom name="hip_pitch_horn" class="visual" quat="0 0 1 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_roll_horn"/>
+          <geom name="hip_pitch_idler" class="visual" quat="0 0 1 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_pitch_idler"/>
+          <body name="l_shin_link" pos="0.055 0 0" quat="0 0 1 0">
+            <inertial pos="-0.0351424 3.11022e-11 0.000451352" quat="0.706668 0.706668 -0.0249002 0.0249002" mass="0.0655139" diaginertia="1.19715e-05 2.41667e-05 2.98108e-05"/>
+            <joint name="l_knee" range="0 1.8326" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+            <geom name="shin_outer" class="visual" quat="0.5 0.5 0.5 0.5" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="thigh_outer"/>
+            <geom name="shin_inner" class="visual" quat="0.5 0.5 0.5 0.5" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="thigh_inner"/>
+            <geom name="servo_ankle_pitch" class="visual" pos="-0.055 0 0" quat="1 0 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_hip_roll"/>
+            <geom name="knee_horn" class="visual" quat="1 0 0 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_roll_horn"/>
+            <geom name="knee_idler" class="visual" quat="1 0 0 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_pitch_idler"/>
+            <body name="l_ankle_link" pos="-0.055 0 0" quat="0 0 1 0">
+              <inertial pos="0.0127082 0.00200193 0.00288602" quat="0.854978 -0.310447 -0.362727 0.202644" mass="0.0202187" diaginertia="6.63996e-06 1.00202e-05 1.16351e-05"/>
+              <joint name="l_ankle_pitch" range="-0.349066 1.0472" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+              <geom name="ankle_yoke" class="visual" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC" mesh="ankle_yoke"/>
+              <geom name="ankle_pitch_horn" class="visual" quat="0 0 1 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_roll_horn"/>
+              <geom name="ankle_pitch_idler" class="visual" quat="0 0 1 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_pitch_idler"/>
+              <geom name="ankle_roll_horn" class="visual" pos="0.035 0 0.011" quat="0.5 -0.5 0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_roll_horn"/>
+              <body name="l_foot_link" pos="0.035 0 0.011" quat="0 0 0.707107 0.707107">
+                <inertial pos="-0.00424465 -0.015438 0.00129154" quat="0.688211 -0.00393277 -0.725455 -0.00806351" mass="0.080724" diaginertia="2.49467e-05 3.34275e-05 4.5967e-05"/>
+                <joint name="l_ankle_roll" range="-0.261799 0.261799" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+                <geom name="foot" class="visual" pos="-0.0155 -0.011 0" quat="0 0.707107 0 0.707107" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="foot"/>
+                <geom name="servo_ankle_roll" class="visual" quat="0.707107 0 0 -0.707107" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_hip_roll"/>
+                <geom name="l_sole" size="0.0525 0.0315 0.0015" pos="-0.014 -0.0165 0.0045" quat="0 0.707107 0 0.707107" type="box" contype="2" conaffinity="3" group="3" friction="0.8" mass="0"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="r_hip_link" pos="0.0126195 -0.028 -0.0346955" quat="0 -0.707107 0 0.707107">
+        <inertial pos="-0.00347318 -9.43562e-06 0.00207819" quat="0.999835 0.0003251 0.0181314 -0.00116441" mass="0.0647317" diaginertia="1.06979e-05 1.65246e-05 1.76519e-05"/>
+        <joint name="r_hip_roll" range="-0.436332 0.436332" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+        <geom name="hip_bracket_2" class="visual" pos="0.1725 0 0" quat="0 -0.707107 0 0.707107" type="mesh" material="PETG_GENERIC" mesh="hip_bracket_2"/>
+        <geom name="servo_hip_pitch_2" class="visual" pos="0.1725 0 0" quat="0 -0.707107 0 0.707107" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="servo_hip_pitch"/>
+        <geom name="hip_roll_horn_2" class="visual" pos="0.1725 0 0" quat="0 -0.707107 0 0.707107" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_roll_horn_2"/>
+        <body name="r_thigh_link" pos="0.012 0 0" quat="0.707107 -0.707107 0 0">
+          <inertial pos="0.0351424 3.11022e-11 0.000451352" quat="0.706668 0.706668 0.0249002 -0.0249002" mass="0.0655139" diaginertia="1.19715e-05 2.41667e-05 2.98108e-05"/>
+          <joint name="r_hip_pitch" range="-0.523599 1.5708" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+          <geom name="thigh_outer_2" class="visual" pos="0.1605 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="thigh_outer_2"/>
+          <geom name="thigh_inner_2" class="visual" pos="0.1605 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="thigh_inner_2"/>
+          <geom name="servo_knee_2" class="visual" pos="0.1605 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="servo_knee"/>
+          <geom name="hip_pitch_horn_2" class="visual" pos="0.1605 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_pitch_horn"/>
+          <geom name="hip_pitch_idler_2" class="visual" pos="0.1605 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="hip_pitch_idler_2"/>
+          <body name="r_shin_link" pos="0.055 0 0" quat="0 0 1 0">
+            <inertial pos="-0.0351424 3.11022e-11 -0.000451352" quat="0.706668 0.706668 0.0249002 -0.0249002" mass="0.0655139" diaginertia="1.19715e-05 2.41667e-05 2.98108e-05"/>
+            <joint name="r_knee" range="0 1.8326" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+            <geom name="shin_outer_2" class="visual" pos="-0.1055 0 0" quat="0.5 0.5 0.5 0.5" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="shin_outer"/>
+            <geom name="shin_inner_2" class="visual" pos="-0.1055 0 0" quat="0.5 0.5 0.5 0.5" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="shin_inner"/>
+            <geom name="servo_ankle_pitch_2" class="visual" pos="-0.1055 0 0" quat="0.5 0.5 0.5 0.5" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="servo_ankle_pitch"/>
+            <geom name="knee_horn_2" class="visual" pos="-0.1055 0 0" quat="0.5 0.5 0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="knee_horn"/>
+            <geom name="knee_idler_2" class="visual" pos="-0.1055 0 0" quat="0.5 0.5 0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="knee_idler"/>
+            <body name="r_ankle_link" pos="-0.055 0 0" quat="0 0 1 0">
+              <inertial pos="0.0127082 0.00200193 -0.00288602" quat="0.854978 0.310447 0.362727 0.202644" mass="0.0202187" diaginertia="6.63996e-06 1.00202e-05 1.16351e-05"/>
+              <joint name="r_ankle_pitch" range="-0.349066 1.0472" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+              <geom name="ankle_yoke_2" class="visual" pos="0.0505 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC" mesh="ankle_yoke_2"/>
+              <geom name="ankle_pitch_horn_2" class="visual" pos="0.0505 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="ankle_pitch_horn"/>
+              <geom name="ankle_pitch_idler_2" class="visual" pos="0.0505 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="ankle_pitch_idler"/>
+              <geom name="ankle_roll_horn_2" class="visual" pos="0.0505 0 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="ankle_roll_horn"/>
+              <body name="r_foot_link" pos="0.035 0 -0.011" quat="0.707107 0.707107 0 0">
+                <inertial pos="0.00424465 0.015438 -0.00129154" quat="0.688211 -0.00393277 -0.725455 -0.00806351" mass="0.080724" diaginertia="2.49467e-05 3.34275e-05 4.5967e-05"/>
+                <joint name="r_ankle_roll" range="-0.261799 0.261799" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
+                <geom name="foot_2" class="visual" pos="0.0155 0.011 0" quat="0 -0.707107 0 0.707107" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="foot_2"/>
+                <geom name="servo_ankle_roll_2" class="visual" pos="0.0155 0.011 0" quat="0 -0.707107 0 0.707107" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="servo_ankle_roll"/>
+                <geom name="r_sole" size="0.0525 0.0315 0.0015" pos="0.014 0.0165 -0.0045" quat="0 -0.707107 0 0.707107" type="box" contype="2" conaffinity="3" group="3" friction="0.8" mass="0"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="l_shoulder_link" pos="0.00561955 0.0415 0.0143045" quat="0.5 0.5 0.5 -0.5">
+        <inertial pos="0.00514899 9.15315e-05 -0.0274384" quat="0.12671 -0.686495 -0.703849 0.131402" mass="0.0225307" diaginertia="1.83054e-06 2.18849e-06 2.58147e-06"/>
+        <joint name="l_shoulder_pitch" range="-1.0472 2.61799" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
+        <geom name="shoulder_bracket" class="visual" pos="0.2215 0.007 0.0415" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC" mesh="shoulder_bracket"/>
+        <geom name="shoulder_pitch_horn" class="visual" quat="0 0.707107 0.707107 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="head_yaw_horn"/>
+        <geom name="servo_shoulder_roll" class="visual" pos="0 0 -0.02975" quat="0.707107 -0.707107 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_shoulder_pitch"/>
+        <body name="l_upper_arm_link" pos="0 0 -0.02975" quat="0 0 -0.707107 -0.707107">
+          <inertial pos="-0.0277855 -0.00475828 0.000100867" quat="0.700673 0.702216 0.0832275 0.0949968" mass="0.0258909" diaginertia="3.47825e-06 6.44748e-06 6.97929e-06"/>
+          <joint name="l_shoulder_roll" range="0 1.5708" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
+          <geom name="upper_arm" class="visual" pos="-0.2215 0.07125 0.007" quat="0 0.707107 0 0.707107" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="upper_arm"/>
+          <geom name="shoulder_roll_horn" class="visual" quat="0 0 0 1" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="head_yaw_horn"/>
+          <geom name="shoulder_roll_idler" class="visual" quat="0 0 0 1" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="shoulder_roll_idler"/>
+          <geom name="servo_elbow" class="visual" pos="-0.0403 -0.007 0" quat="0.707107 0.707107 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_shoulder_pitch"/>
+          <body name="l_forearm_link" pos="-0.0403 -0.007 0" quat="0 0 -0.707107 -0.707107">
+            <inertial pos="0.0236091 0 -0.010345" quat="0.702528 0.702528 -0.0803407 0.0803407" mass="0.0142721" diaginertia="7.1377e-07 2.46502e-06 2.47676e-06"/>
+            <joint name="l_elbow" range="0 1.5708" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
+            <geom name="forearm" class="visual" pos="0.1812 0.007 0.07825" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC_eef1f4" mesh="forearm"/>
+            <geom name="elbow_horn" class="visual" quat="0 0 1 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="head_yaw_horn"/>
+          </body>
+        </body>
+      </body>
+      <body name="r_shoulder_link" pos="0.00561955 -0.0415 0.0143045" quat="0.5 0.5 0.5 -0.5">
+        <inertial pos="0.00514899 9.15315e-05 0.0274384" quat="0.12671 0.686495 0.703849 0.131402" mass="0.0225307" diaginertia="1.83054e-06 2.18849e-06 2.58147e-06"/>
+        <joint name="r_shoulder_pitch" range="-1.0472 2.61799" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
+        <geom name="shoulder_bracket_2" class="visual" pos="0.2215 0.007 -0.0415" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC" mesh="shoulder_bracket_2"/>
+        <geom name="shoulder_pitch_horn_2" class="visual" pos="0.2215 0.007 -0.0415" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="shoulder_pitch_horn"/>
+        <geom name="servo_shoulder_roll_2" class="visual" pos="0.2215 0.007 -0.0415" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="servo_shoulder_roll"/>
+        <body name="r_upper_arm_link" pos="0 0 0.02975" quat="0.707107 0.707107 0 0">
+          <inertial pos="0.0277855 0.00475828 -0.000100867" quat="0.700673 0.702216 0.0832275 0.0949968" mass="0.0258909" diaginertia="3.47825e-06 6.44748e-06 6.97929e-06"/>
+          <joint name="r_shoulder_roll" range="0 1.5708" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
+          <geom name="upper_arm_2" class="visual" pos="0.2215 -0.07125 -0.007" quat="0 -0.707107 0 0.707107" type="mesh" material="PETG_GENERIC_4a7fb5" mesh="upper_arm_2"/>
+          <geom name="shoulder_roll_horn_2" class="visual" pos="0.2215 -0.07125 -0.007" quat="0 -0.707107 0 0.707107" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="shoulder_roll_horn"/>
+          <geom name="shoulder_roll_idler_2" class="visual" pos="0.2215 -0.07125 -0.007" quat="0 -0.707107 0 0.707107" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="shoulder_roll_idler_2"/>
+          <geom name="servo_elbow_2" class="visual" pos="0.2215 -0.07125 -0.007" quat="0 -0.707107 0 0.707107" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="servo_elbow"/>
+          <body name="r_forearm_link" pos="0.0403 0.007 0" quat="0.707107 -0.707107 0 0">
+            <inertial pos="0.0236091 0 0.010345" quat="0.702528 0.702528 0.0803407 -0.0803407" mass="0.0142721" diaginertia="7.1377e-07 2.46502e-06 2.47676e-06"/>
+            <joint name="r_elbow" range="0 1.5708" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
+            <geom name="forearm_2" class="visual" pos="0.1812 0.007 -0.07825" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC_eef1f4" mesh="forearm_2"/>
+            <geom name="elbow_horn_2" class="visual" pos="0.1812 0.007 -0.07825" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="elbow_horn"/>
+          </body>
+        </body>
+      </body>
+      <body name="neck_link" pos="-0.00338045 1.31077e-09 0.0627545">
+        <inertial pos="0.0112413 0.00261802 0.000313976" quat="0.555608 0.812728 -0.134371 -0.112771" mass="0.0402469" diaginertia="4.80047e-06 8.09675e-06 8.36141e-06"/>
+        <joint name="head_yaw" range="-1.0472 1.0472" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
+        <geom name="neck_frame" class="visual" pos="0.016 0 -0.26995" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="neck_frame"/>
+        <geom name="servo_head_yaw" class="visual" quat="0 0.707107 0.707107 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_shoulder_pitch"/>
+        <geom name="servo_head_pitch" class="visual" pos="0.0215 0 -0.00685" quat="0.5 -0.5 -0.5 -0.5" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_shoulder_pitch"/>
+        <body name="head_link" pos="0.0215 0 -0.00685" quat="0.707107 -0.707107 0 0">
+          <inertial pos="-0.00441386 -0.00853093 -0.000124439" quat="0.704765 0.707877 -0.0348452 0.0316561" mass="0.0508637" diaginertia="3.90607e-05 4.03336e-05 6.14207e-05"/>
+          <joint name="head_pitch" range="-0.174533 0.349066" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
+          <geom name="head_base" class="visual" pos="-0.0055 0.2631 0" quat="0.707107 0.707107 0 0" type="mesh" material="PETG_GENERIC_eef1f4" mesh="head_base"/>
+          <geom name="head_dome" class="visual" pos="-0.0055 0.2631 0" quat="0.707107 0.707107 0 0" type="mesh" material="PETG_GENERIC_eef1f4" mesh="head_dome"/>
+          <geom name="camera" class="visual" pos="0.03035 -0.0119 0" quat="0.5 0.5 0.5 0.5" type="mesh" rgba="0.22745 0.266666 0.313726 1" mesh="camera"/>
+          <geom name="head_pitch_horn" class="visual" quat="0.707107 0 0 -0.707107" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="head_yaw_horn"/>
+          <geom name="head_pitch_idler" class="visual" quat="0.707107 0 0 -0.707107" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="shoulder_roll_idler"/>
+          <geom name="head_box" size="0.037 0.04 0.0195" pos="-0.0085 -0.0134 0" quat="0.707107 0.707107 0 0" type="box" contype="0" group="3" friction="0.4" mass="0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="torso_link" body2="l_hip_link"/>
+    <exclude body1="torso_link" body2="r_hip_link"/>
+    <exclude body1="torso_link" body2="l_shoulder_link"/>
+    <exclude body1="torso_link" body2="r_shoulder_link"/>
+    <exclude body1="torso_link" body2="neck_link"/>
+    <exclude body1="l_hip_link" body2="l_thigh_link"/>
+    <exclude body1="r_hip_link" body2="r_thigh_link"/>
+    <exclude body1="l_shoulder_link" body2="l_upper_arm_link"/>
+    <exclude body1="r_shoulder_link" body2="r_upper_arm_link"/>
+    <exclude body1="neck_link" body2="head_link"/>
+    <exclude body1="l_thigh_link" body2="l_shin_link"/>
+    <exclude body1="r_thigh_link" body2="r_shin_link"/>
+    <exclude body1="l_upper_arm_link" body2="l_forearm_link"/>
+    <exclude body1="r_upper_arm_link" body2="r_forearm_link"/>
+    <exclude body1="l_shin_link" body2="l_ankle_link"/>
+    <exclude body1="r_shin_link" body2="r_ankle_link"/>
+    <exclude body1="l_ankle_link" body2="l_foot_link"/>
+    <exclude body1="r_ankle_link" body2="r_foot_link"/>
+  </contact>
+
+  <actuator>
+    <general name="l_hip_roll" joint="l_hip_roll" ctrlrange="-0.436332 0.436332" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="l_hip_pitch" joint="l_hip_pitch" ctrlrange="-0.523599 1.5708" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="l_knee" joint="l_knee" ctrlrange="0 1.8326" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="l_ankle_pitch" joint="l_ankle_pitch" ctrlrange="-0.349066 1.0472" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="l_ankle_roll" joint="l_ankle_roll" ctrlrange="-0.261799 0.261799" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="r_hip_roll" joint="r_hip_roll" ctrlrange="-0.436332 0.436332" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="r_hip_pitch" joint="r_hip_pitch" ctrlrange="-0.523599 1.5708" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="r_knee" joint="r_knee" ctrlrange="0 1.8326" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="r_ankle_pitch" joint="r_ankle_pitch" ctrlrange="-0.349066 1.0472" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="r_ankle_roll" joint="r_ankle_roll" ctrlrange="-0.261799 0.261799" forcerange="-1.9 1.9" input="pos" biastype="affine" gainprm="18" biasprm="0 -18"/>
+    <general name="l_shoulder_pitch" joint="l_shoulder_pitch" ctrlrange="-1.0472 2.61799" forcerange="-0.44 0.44" input="pos" biastype="affine" gainprm="4" biasprm="0 -4"/>
+    <general name="l_shoulder_roll" joint="l_shoulder_roll" ctrlrange="0 1.5708" forcerange="-0.44 0.44" input="pos" biastype="affine" gainprm="4" biasprm="0 -4"/>
+    <general name="l_elbow" joint="l_elbow" ctrlrange="0 1.5708" forcerange="-0.44 0.44" input="pos" biastype="affine" gainprm="4" biasprm="0 -4"/>
+    <general name="r_shoulder_pitch" joint="r_shoulder_pitch" ctrlrange="-1.0472 2.61799" forcerange="-0.44 0.44" input="pos" biastype="affine" gainprm="4" biasprm="0 -4"/>
+    <general name="r_shoulder_roll" joint="r_shoulder_roll" ctrlrange="0 1.5708" forcerange="-0.44 0.44" input="pos" biastype="affine" gainprm="4" biasprm="0 -4"/>
+    <general name="r_elbow" joint="r_elbow" ctrlrange="0 1.5708" forcerange="-0.44 0.44" input="pos" biastype="affine" gainprm="4" biasprm="0 -4"/>
+    <general name="head_yaw" joint="head_yaw" ctrlrange="-1.0472 1.0472" forcerange="-0.44 0.44" input="pos" biastype="affine" gainprm="4" biasprm="0 -4"/>
+    <general name="head_pitch" joint="head_pitch" ctrlrange="-0.174533 0.349066" forcerange="-0.44 0.44" input="pos" biastype="affine" gainprm="4" biasprm="0 -4"/>
+  </actuator>
+
+  <sensor>
+    <gyro site="imu" name="gyro"/>
+    <accelerometer site="imu" name="accel"/>
+    <framequat objtype="site" objname="imu" name="orientation"/>
+  </sensor>
+
+  <keyframe>
+    <key name="crouch" qpos="-0.0126195 -1.31077e-09 0.207196 1 0 0 0 0 0.872665 1.74533 0.872665 0 0 0.872665 1.74533 0.872665 0 0 0 0 0 0 0 0 0"/>
+    <key name="shift" qpos="-0.0126195 -1.31077e-09 0.207196 1 0 0 0 0.139626 0 0 0 -0.139626 -0.139626 0 0 0 0.139626 0 0 0 0 0 0 0 0"/>
+    <key name="stand"/>
+    <key name="step" qpos="-0.0126195 -1.31077e-09 0.207196 1 0 0 0 0 0.523599 0.785398 0.261799 0 0 -0.174533 0 0.174533 0 -0.349066 0 0.261799 0.436332 0 0.523599 0 0"/>
+    <key name="wave" qpos="-0.0126195 -1.31077e-09 0.207196 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.39626 1.0472 0.698132 0 1.0472 0.349066 0.0872665"/>
+  </keyframe>
+</mujoco>
