@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["mujoco", "numpy", "glfw"]
 # ///
-"""The robot live in a MuJoCo window. Keys 1-5 start a motion, arrows push it, Enter stands it up again."""
+"""The robot live in a MuJoCo window. Keys 1-7 start a motion, arrows push it, Enter stands it up again."""
 import time
 
 import mujoco
@@ -10,7 +10,7 @@ import numpy as np
 
 import basic_tests as B
 
-MOTIONS = {ord("1"): B.stand, ord("2"): B.crouch_up, ord("3"): B.shift, ord("4"): B.one_leg, ord("5"): B.WALK}
+MOTIONS = {ord("1"): B.stand, ord("2"): B.crouch_up, ord("3"): B.shift, ord("4"): B.one_leg, ord("5"): B.WALK, ord("6"): B.arms_only, ord("7"): B.SLOW_WALK}
 PUSH = {265: (4, 0, 0), 264: (-3, 0, 0), 263: (0, 5, 0), 262: (0, -5, 0)}      # up, down, left, right: N for 0.1 s
 state = dict(fn=B.stand, t0=0.0, push=None, reset=False)
 

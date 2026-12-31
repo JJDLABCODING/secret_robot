@@ -1,7 +1,7 @@
 """The whole 30 cm biped: two legs, pelvis and body shell. Frame as in leg.py.
 
 Pelvis: a printable part. Shell: first shape, to judge proportions and leg room; not split or fixed yet.
-Arms and head: upper.py. Battery and boards: stand-ins of about the right size.
+Arms and head: upper.py. Battery and boards: blocks in stand_ins(), sizes and sources there.
 """
 import build123d as bd
 from cad import model
@@ -15,6 +15,10 @@ PLATE_Z = L.HIP_Z + L.ROLL_UP + L.FAR + 0.3    # pelvis plate, on the hip roll s
 SHELL_X, SHELL_T = -7.0, 2.0
 SHELL = [(128, 53, 64, 24), (165, 56, 63, 24), (211, 53, 56, 22), (230, 44, 49, 20), (247, 24, 26, 14)]
 WHITE = U.WHITE
+DECK = PLATE_Z + L.T                                       # top of the pelvis plate
+BATTERY = (-39.0, 31.0, -17.5, 17.5, DECK + 0.2, DECK + 17.2)
+TRAY_Z = BATTERY[5] + 0.3                                  # underside of the shelf over the battery
+PC_X, PC_HOLES = -9.0, (58.0, 23.0)                        # main computer's middle; its M2.5 holes (Pi Zero pattern)
 
 
 def pelvis_body():
@@ -36,6 +40,29 @@ def pelvis_body():
             v = s * (U.PITCH_Y - U.FL1 - 7.5)
             p -= L.cyl_z(1.7, w, v, PLATE_Z - 1, PLATE_Z + t + 1)
             p -= bd.Pos(w, v, PLATE_Z + 0.85) * bd.Cone(3.0, 1.6, 1.7)
+    for x, v in tray_screws():
+        p -= L.cyl_z(1.45, x, v, PLATE_Z - 1, DECK + 1)
+    return p
+
+
+def tray_screws():
+    return [(x, y) for x in (BATTERY[0] - 5.4, BATTERY[1] + 5.4) for y in (-7, 7)]
+
+
+def board_tray_body():
+    """A shelf over the battery: keeps the battery down and carries the main computer."""
+    x0, x1 = BATTERY[0] - 0.4, BATTERY[1] + 0.4
+    p = L.box(x0 - 2.4, x1 + 2.4, -14.5, 14.5, TRAY_Z, TRAY_Z + 2)
+    for x in (-24, -4, 16):                                 # air for the board's underside
+        p -= L.box(x - 7, x + 7, -8, 8, TRAY_Z - 1, TRAY_Z + 3)
+    for a, b, c, d in ((x0 - 2.4, x0, x0 - 7.6, x0), (x1, x1 + 2.4, x1, x1 + 7.6)):
+        p += L.box(a, b, -11, 11, DECK, TRAY_Z + 1) + L.box(c, d, -11, 11, DECK, DECK + 3)
+    for x in (-PC_HOLES[0] / 2, PC_HOLES[0] / 2):
+        for y in (-PC_HOLES[1] / 2, PC_HOLES[1] / 2):
+            p += L.cyl_z(2.9, PC_X + x, y, TRAY_Z + 1, TRAY_Z + 5)
+            p -= L.cyl_z(1.05, PC_X + x, y, TRAY_Z - 1, TRAY_Z + 6)
+    for x, y in tray_screws():
+        p -= L.cyl_z(1.05, x, y, DECK - 1, DECK + 4)
     return p
 
 
@@ -56,12 +83,19 @@ def torso_shell_body():
     a, b = U.SX - U.NEAR - 0.6, U.SX + U.FAR + 0.6         # the shoulder servos look out here
     for y in (-1, 1):
         s -= L.box(a, b, *sorted((y * 35, y * 80)), U.SZ - 10, U.SZ + 10)
+    for y in range(-18, 19, 6):                             # warm air leaves at the back, over the computer
+        s -= L.box(-80, -28, y - 1.5, y + 1.5, 222, 240)
     return s
 
 
 @model
 def pelvis():
     return L.printed(pelvis_body(), "pelvis", L.ORANGE)
+
+
+@model
+def board_tray():
+    return L.printed(board_tray_body(), "board_tray", L.ORANGE)
 
 
 @model
@@ -76,15 +110,23 @@ def stand_in(shape, label, color, grams):
 
 
 def stand_ins():
-    return [stand_in(L.box(-35, 35, -17.5, 17.5, PLATE_Z + 3.2, PLATE_Z + 20.2), "battery", "#e2b714", 85),
-           stand_in(L.box(-33, 17, -25, 25, PLATE_Z + 22, PLATE_Z + 26), "control_board", "#1c9a6c", 35),
-           stand_in(L.box(-23, 7, -32.5, 32.5, PLATE_Z + 27, PLATE_Z + 32), "main_computer", "#2f6fd0", 15),
-           stand_in(L.box(16, 32, -8, 8, PLATE_Z - 5, PLATE_Z - 0.1), "imu", "#d23f3f", 3)]
+    """Bought parts as blocks. Published sizes: computer 65 x 30, ESP32-S3-Zero 24.8 x 18, BNO085 25.6 x 22.7 x 4.6 (2.5 g).
+    Every other size and mass here is an allowance, to be replaced by the bought part's."""
+    pc = TRAY_Z + 5
+    computer = L.box(PC_X - 32.5, PC_X + 32.5, -15, 15, pc, pc + 1.4) + L.box(PC_X - 26, PC_X + 24, -9, 9, pc + 1.4, pc + 3.4)
+    return [stand_in(L.box(*BATTERY), "battery", "#e2b714", 85),
+            stand_in(computer, "main_computer_rk3566", "#2f6fd0", 15),
+            stand_in(L.box(PC_X - 8, PC_X + 8, -8, 8, pc + 3.4, pc + 8.4), "heatsink", "#aab2b9", 6),
+            stand_in(L.box(15, 33.5, 18.5, 43, DECK + 1, DECK + 12), "control_board_esp32s3", "#1c9a6c", 15),
+            stand_in(L.box(-46, -17.5, 19, 43, DECK + 1, DECK + 12), "converter_legs_7v4", "#b0562c", 25),
+            stand_in(L.box(-46, -17.5, -43, -19, DECK + 1, DECK + 8), "converters_6v_5v", "#b0562c", 12),
+            stand_in(L.box(14.8, 37.5, -12.8, 12.8, PLATE_Z - 4.7, PLATE_Z - 0.1), "imu_bno085", "#d23f3f", 2.5)]
 
 
 @model
 def robot():
-    torso = [L.printed(pelvis().shape, "pelvis", L.ORANGE), L.printed(torso_shell().shape, "torso_shell", WHITE), *stand_ins()]
+    torso = [L.printed(pelvis().shape, "pelvis", L.ORANGE), L.printed(torso_shell().shape, "torso_shell", WHITE),
+             L.printed(board_tray().shape, "board_tray", L.ORANGE), *stand_ins()]
     links, chains = [], []
     for side, pre in ((1, "l_"), (-1, "r_")):
         ls, ch = L.leg_links(side, side * HIP_Y, pre)
@@ -143,6 +185,7 @@ def robot_crouch():
 if __name__ == "__main__":
     pelvis()
     torso_shell()
+    board_tray()
     robot()
     robot_step()
     robot_wave()

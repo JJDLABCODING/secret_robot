@@ -4,8 +4,11 @@ robot_ankle_roll_horn.stl
 robot_ankle_yoke.stl
 robot_ankle_yoke_2.stl
 robot_battery.stl
+robot_board_tray.stl
 robot_camera.stl
-robot_control_board.stl
+robot_control_board_esp32s3.stl
+robot_converter_legs_7v4.stl
+robot_converters_6v_5v.stl
 robot_elbow_horn.stl
 robot_foot.stl
 robot_foot_2.stl
@@ -14,6 +17,7 @@ robot_forearm_2.stl
 robot_head_base.stl
 robot_head_dome.stl
 robot_head_yaw_horn.stl
+robot_heatsink.stl
 robot_hip_bracket.stl
 robot_hip_bracket_2.stl
 robot_hip_pitch_horn.stl
@@ -21,13 +25,13 @@ robot_hip_pitch_idler.stl
 robot_hip_pitch_idler_2.stl
 robot_hip_roll_horn.stl
 robot_hip_roll_horn_2.stl
-robot_imu.stl
+robot_imu_bno085.stl
 robot_knee_horn.stl
 robot_knee_idler.stl
 robot_l_servo_hip_roll.stl
 robot_l_servo_shoulder_pitch.stl
 robot_l_shoulder_mount.stl
-robot_main_computer.stl
+robot_main_computer_rk3566.stl
 robot_neck_frame.stl
 robot_pelvis.stl
 robot_r_servo_hip_roll.stl

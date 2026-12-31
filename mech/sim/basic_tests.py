@@ -10,7 +10,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from gait import Walk
+from gait import ARMS_END, FlowWalk, Walk, arms_only
 
 HERE = Path(__file__).parent
 M = mujoco.MjModel.from_xml_path(str(HERE / "scene.xml"))
@@ -18,6 +18,7 @@ LEG = ("hip_roll", "hip_pitch", "knee", "ankle_pitch", "ankle_roll")
 ACT = {M.actuator(i).name: i for i in range(M.nu)}
 BASE = 1
 KGCM = 1 / 0.0980665
+ARM = ("shoulder_pitch", "shoulder_roll", "elbow")
 RATED = 5.0                                   # kgf.cm, STS3215 at 7.4 V
 
 
@@ -66,7 +67,7 @@ def caption(img, title, t, tilt, note=""):
     return np.asarray(im)
 
 
-WALK = Walk(steps=8)
+WALK, SLOW_WALK = FlowWalk(), Walk()
 
 
 def run(target, seconds, push=None, frames=None, fps=30, title=""):
@@ -118,6 +119,9 @@ def report(name, log):
     fell = log["tilt"].max() > 45
     print(f"\n[{name}] {'FELL' if fell else 'ok'}  max tilt {log['tilt'].max():.1f} deg, end {log['tilt'][-1]:.1f} deg")
     print("  torque kgf.cm peak/rms: " + "  ".join(f"{j} {p:.1f}/{r:.1f}{' >rated' if r > RATED else ''}" for j, (p, r) in leg.items()))
+    if a[:, [ACT["l_" + j] for j in ARM]].max() > 0.6:
+        c = {j: a[:, [ACT["l_" + j], ACT["r_" + j]]] for j in ARM}
+        print("  arm torque (rated 1.5, stall 4.5): " + "  ".join(f"{j} {v.max():.2f}/{np.sqrt((v ** 2).mean(0)).max():.2f}" for j, v in c.items()))
     return fell
 
 
@@ -132,8 +136,9 @@ if __name__ == "__main__":
     for name, title, fn, sec, push in (
             ("stand", "1. 가만히 서 있기", stand, 4, None), ("crouch_and_up", "2. 웅크렸다 일어서기", crouch_up, 5, None),
             ("shift_weight", "3. 좌우로 체중 옮기기", shift, 6, None), ("one_leg", "4. 왼발로 서서 오른발 들기", one_leg, 7, None),
-            ("walk", "5. 천천히 8걸음 걷기", WALK, WALK.end + 0.8, None),
-            ("push_ok", "6. 앞으로 밀기: 버팀", stand, 3, (0.8, 0.1, (5, 0, 0))), ("push_fall", "7. 더 세게 밀기: 넘어짐", stand, 3, (0.8, 0.1, (10, 0, 0)))):
+            ("walk", "5. 부드럽게 이어서 10걸음 걷기", WALK, WALK.end + 0.8, None),
+            ("arms", "6. 팔만 움직이기", arms_only, ARMS_END, None),
+            ("push_ok", "7. 앞으로 밀기: 버팀", stand, 3, (0.8, 0.1, (5, 0, 0))), ("push_fall", "8. 더 세게 밀기: 넘어짐", stand, 3, (0.8, 0.1, (10, 0, 0)))):
         fr = [] if video else None
         log, d = run(fn, sec, push=push, frames=fr, title=title)
         report(name, log)

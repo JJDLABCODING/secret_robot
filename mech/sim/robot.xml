@@ -22,10 +22,14 @@
     <material name="PETG_GENERIC_4a7fb5" rgba="0.290196 0.498039 0.709804 1"/>
     <mesh name="pelvis" content_type="model/stl" file="robot_pelvis.stl"/>
     <mesh name="torso_shell" content_type="model/stl" file="robot_torso_shell.stl"/>
+    <mesh name="board_tray" content_type="model/stl" file="robot_board_tray.stl"/>
     <mesh name="battery" content_type="model/stl" file="robot_battery.stl"/>
-    <mesh name="control_board" content_type="model/stl" file="robot_control_board.stl"/>
-    <mesh name="main_computer" content_type="model/stl" file="robot_main_computer.stl"/>
-    <mesh name="imu" content_type="model/stl" file="robot_imu.stl"/>
+    <mesh name="main_computer_rk3566" content_type="model/stl" file="robot_main_computer_rk3566.stl"/>
+    <mesh name="heatsink" content_type="model/stl" file="robot_heatsink.stl"/>
+    <mesh name="control_board_esp32s3" content_type="model/stl" file="robot_control_board_esp32s3.stl"/>
+    <mesh name="converter_legs_7v4" content_type="model/stl" file="robot_converter_legs_7v4.stl"/>
+    <mesh name="converters_6v_5v" content_type="model/stl" file="robot_converters_6v_5v.stl"/>
+    <mesh name="imu_bno085" content_type="model/stl" file="robot_imu_bno085.stl"/>
     <mesh name="l_servo_hip_roll" content_type="model/stl" file="robot_l_servo_hip_roll.stl"/>
     <mesh name="r_servo_hip_roll" content_type="model/stl" file="robot_r_servo_hip_roll.stl"/>
     <mesh name="l_shoulder_mount" content_type="model/stl" file="robot_l_shoulder_mount.stl"/>
@@ -79,25 +83,29 @@
   </asset>
 
   <worldbody>
-    <body name="torso_link" childclass="robot" pos="-0.0126195 -1.31077e-09 0.207196">
-      <inertial pos="0 0 0" quat="0.941561 1.85203e-06 -0.336844 -5.03343e-06" mass="0.497964" diaginertia="0.000657856 0.000658578 0.000850185"/>
+    <body name="torso_link" childclass="robot" pos="-0.0137044 0.0016409 0.206999">
+      <inertial pos="0 0 0" quat="0.155077 0.790934 0.542479 0.236836" mass="0.526691" diaginertia="0.000673035 0.000713938 0.000898794"/>
       <joint name="robot" type="free"/>
-      <geom name="pelvis" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="pelvis"/>
-      <geom name="torso_shell" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" material="PETG_GENERIC_eef1f4" mesh="torso_shell"/>
-      <geom name="battery" class="visual" pos="0.0126195 1.31077e-09 0.0123345" quat="1 0 0 0" type="mesh" rgba="0.886275 0.717647 0.0784281 1" mesh="battery"/>
-      <geom name="control_board" class="visual" pos="0.00461955 1.31077e-09 0.0246345" quat="1 0 0 0" type="mesh" rgba="0.109802 0.603921 0.42353 1" mesh="control_board"/>
-      <geom name="main_computer" class="visual" pos="0.00461955 1.31077e-09 0.0301345" quat="1 0 0 0" type="mesh" rgba="0.184314 0.435294 0.815686 1" mesh="main_computer"/>
-      <geom name="imu" class="visual" pos="0.0366195 1.31077e-09 -0.00191554" quat="1 0 0 0" type="mesh" rgba="0.82353 0.24706 0.24706 1" mesh="imu"/>
-      <geom name="l_servo_hip_roll" class="visual" pos="-0.0229805 0.028 -0.0346955" quat="0 0.707107 0 0.707107" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_hip_roll"/>
-      <geom name="r_servo_hip_roll" class="visual" pos="0.0126195 -0.028 -0.207196" quat="1 0 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="r_servo_hip_roll"/>
-      <geom name="l_shoulder_mount" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="l_shoulder_mount"/>
-      <geom name="l_servo_shoulder_pitch" class="visual" pos="0.00561955 0.0415 0.0143045" quat="0.707107 -0.707107 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_shoulder_pitch"/>
-      <geom name="r_shoulder_mount" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="r_shoulder_mount"/>
-      <geom name="r_servo_shoulder_pitch" class="visual" pos="0.0126195 1.31077e-09 -0.207196" quat="1 0 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="r_servo_shoulder_pitch"/>
-      <geom name="head_yaw_horn" class="visual" pos="-0.00338045 1.31077e-09 0.0627545" quat="0 0.707107 0.707107 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="head_yaw_horn"/>
-      <geom name="torso_box" size="0.0525 0.06 0.0575" pos="0.00511955 1.31077e-09 -0.0196955" type="box" contype="0" group="3" friction="0.4" mass="0"/>
+      <geom name="pelvis" class="visual" pos="0.0137044 -0.0016409 -0.206999" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="pelvis"/>
+      <geom name="torso_shell" class="visual" pos="0.0137044 -0.0016409 -0.206999" quat="1 0 0 0" type="mesh" material="PETG_GENERIC_eef1f4" mesh="torso_shell"/>
+      <geom name="board_tray" class="visual" pos="0.0137044 -0.0016409 -0.206999" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="board_tray"/>
+      <geom name="battery" class="visual" pos="0.00970437 -0.0016409 0.0125306" quat="1 0 0 0" type="mesh" rgba="0.886275 0.717647 0.0784281 1" mesh="battery"/>
+      <geom name="main_computer_rk3566" class="visual" pos="0.0137044 -0.0016409 -0.206999" quat="1 0 0 0" type="mesh" rgba="0.184314 0.435294 0.815686 1" mesh="main_computer_rk3566"/>
+      <geom name="heatsink" class="visual" pos="0.00470437 -0.0016409 0.0322306" quat="1 0 0 0" type="mesh" rgba="0.666667 0.698039 0.72549 1" mesh="heatsink"/>
+      <geom name="control_board_esp32s3" class="visual" pos="0.0379544 0.0291091 0.0103306" quat="1 0 0 0" type="mesh" rgba="0.109802 0.603921 0.42353 1" mesh="control_board_esp32s3"/>
+      <geom name="converter_legs_7v4" class="visual" pos="-0.0180456 0.0293591 0.0103306" quat="1 0 0 0" type="mesh" rgba="0.690196 0.337255 0.17255 1" mesh="converter_legs_7v4"/>
+      <geom name="converters_6v_5v" class="visual" pos="-0.0180456 -0.0326409 0.00833056" quat="1 0 0 0" type="mesh" rgba="0.690196 0.337255 0.17255 1" mesh="converters_6v_5v"/>
+      <geom name="imu_bno085" class="visual" pos="0.0398544 -0.0016409 -0.00156944" quat="1 0 0 0" type="mesh" rgba="0.82353 0.24706 0.24706 1" mesh="imu_bno085"/>
+      <geom name="l_servo_hip_roll" class="visual" pos="-0.0218956 0.0263591 -0.0344994" quat="0 0.707107 0 0.707107" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_hip_roll"/>
+      <geom name="r_servo_hip_roll" class="visual" pos="0.0137044 -0.0296409 -0.206999" quat="1 0 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="r_servo_hip_roll"/>
+      <geom name="l_shoulder_mount" class="visual" pos="0.0137044 -0.0016409 -0.206999" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="l_shoulder_mount"/>
+      <geom name="l_servo_shoulder_pitch" class="visual" pos="0.00670437 0.0398591 0.0145006" quat="0.707107 -0.707107 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="l_servo_shoulder_pitch"/>
+      <geom name="r_shoulder_mount" class="visual" pos="0.0137044 -0.0016409 -0.206999" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="r_shoulder_mount"/>
+      <geom name="r_servo_shoulder_pitch" class="visual" pos="0.0137044 -0.0016409 -0.206999" quat="1 0 0 0" type="mesh" rgba="0.231372 0.258823 0.282352 1" mesh="r_servo_shoulder_pitch"/>
+      <geom name="head_yaw_horn" class="visual" pos="-0.00229563 -0.0016409 0.0629506" quat="0 0.707107 0.707107 0" type="mesh" rgba="0.788235 0.807843 0.82353 1" mesh="head_yaw_horn"/>
+      <geom name="torso_box" size="0.0525 0.06 0.0575" pos="0.00620437 -0.0016409 -0.0194994" type="box" contype="0" group="3" friction="0.4" mass="0"/>
       <site name="imu"/>
-      <body name="l_hip_link" pos="0.0126195 0.028 -0.0346955" quat="0 0.707107 0 0.707107">
+      <body name="l_hip_link" pos="0.0137044 0.0263591 -0.0344994" quat="0 0.707107 0 0.707107">
         <inertial pos="0.00347318 9.43562e-06 -0.00207819" quat="0.999835 0.0003251 0.0181314 -0.00116441" mass="0.0647317" diaginertia="1.06979e-05 1.65246e-05 1.76519e-05"/>
         <joint name="l_hip_roll" range="-0.436332 0.436332" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
         <geom name="hip_bracket" class="visual" pos="-0.012 0 0" quat="0 0.707107 0 0.707107" type="mesh" material="PETG_GENERIC" mesh="hip_bracket"/>
@@ -137,7 +145,7 @@
           </body>
         </body>
       </body>
-      <body name="r_hip_link" pos="0.0126195 -0.028 -0.0346955" quat="0 -0.707107 0 0.707107">
+      <body name="r_hip_link" pos="0.0137044 -0.0296409 -0.0344994" quat="0 -0.707107 0 0.707107">
         <inertial pos="-0.00347318 -9.43562e-06 0.00207819" quat="0.999835 0.0003251 0.0181314 -0.00116441" mass="0.0647317" diaginertia="1.06979e-05 1.65246e-05 1.76519e-05"/>
         <joint name="r_hip_roll" range="-0.436332 0.436332" actuatorfrcrange="-1.9 1.9" armature="0.02" damping="0.351852" frictionloss="0.05"/>
         <geom name="hip_bracket_2" class="visual" pos="0.1725 0 0" quat="0 -0.707107 0 0.707107" type="mesh" material="PETG_GENERIC" mesh="hip_bracket_2"/>
@@ -177,7 +185,7 @@
           </body>
         </body>
       </body>
-      <body name="l_shoulder_link" pos="0.00561955 0.0415 0.0143045" quat="0.5 0.5 0.5 -0.5">
+      <body name="l_shoulder_link" pos="0.00670437 0.0398591 0.0145006" quat="0.5 0.5 0.5 -0.5">
         <inertial pos="0.00514899 9.15315e-05 -0.0274384" quat="0.12671 -0.686495 -0.703849 0.131402" mass="0.0225307" diaginertia="1.83054e-06 2.18849e-06 2.58147e-06"/>
         <joint name="l_shoulder_pitch" range="-1.0472 2.61799" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
         <geom name="shoulder_bracket" class="visual" pos="0.2215 0.007 0.0415" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC" mesh="shoulder_bracket"/>
@@ -198,7 +206,7 @@
           </body>
         </body>
       </body>
-      <body name="r_shoulder_link" pos="0.00561955 -0.0415 0.0143045" quat="0.5 0.5 0.5 -0.5">
+      <body name="r_shoulder_link" pos="0.00670437 -0.0431409 0.0145006" quat="0.5 0.5 0.5 -0.5">
         <inertial pos="0.00514899 9.15315e-05 0.0274384" quat="0.12671 0.686495 0.703849 0.131402" mass="0.0225307" diaginertia="1.83054e-06 2.18849e-06 2.58147e-06"/>
         <joint name="r_shoulder_pitch" range="-1.0472 2.61799" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
         <geom name="shoulder_bracket_2" class="visual" pos="0.2215 0.007 -0.0415" quat="0.5 -0.5 -0.5 0.5" type="mesh" material="PETG_GENERIC" mesh="shoulder_bracket_2"/>
@@ -219,7 +227,7 @@
           </body>
         </body>
       </body>
-      <body name="neck_link" pos="-0.00338045 1.31077e-09 0.0627545">
+      <body name="neck_link" pos="-0.00229563 -0.0016409 0.0629506">
         <inertial pos="0.0112413 0.00261802 0.000313976" quat="0.555608 0.812728 -0.134371 -0.112771" mass="0.0402469" diaginertia="4.80047e-06 8.09675e-06 8.36141e-06"/>
         <joint name="head_yaw" range="-1.0472 1.0472" actuatorfrcrange="-0.44 0.44" armature="0.002" damping="0.037931" frictionloss="0.015"/>
         <geom name="neck_frame" class="visual" pos="0.016 0 -0.26995" quat="1 0 0 0" type="mesh" material="PETG_GENERIC" mesh="neck_frame"/>
@@ -288,10 +296,10 @@
   </sensor>
 
   <keyframe>
-    <key name="crouch" qpos="-0.0126195 -1.31077e-09 0.207196 1 0 0 0 0 0.872665 1.74533 0.872665 0 0 0.872665 1.74533 0.872665 0 0 0 0 0 0 0 0 0"/>
-    <key name="shift" qpos="-0.0126195 -1.31077e-09 0.207196 1 0 0 0 0.139626 0 0 0 -0.139626 -0.139626 0 0 0 0.139626 0 0 0 0 0 0 0 0"/>
+    <key name="crouch" qpos="-0.0137044 0.0016409 0.206999 1 0 0 0 0 0.872665 1.74533 0.872665 0 0 0.872665 1.74533 0.872665 0 0 0 0 0 0 0 0 0"/>
+    <key name="shift" qpos="-0.0137044 0.0016409 0.206999 1 0 0 0 0.139626 0 0 0 -0.139626 -0.139626 0 0 0 0.139626 0 0 0 0 0 0 0 0"/>
     <key name="stand"/>
-    <key name="step" qpos="-0.0126195 -1.31077e-09 0.207196 1 0 0 0 0 0.523599 0.785398 0.261799 0 0 -0.174533 0 0.174533 0 -0.349066 0 0.261799 0.436332 0 0.523599 0 0"/>
-    <key name="wave" qpos="-0.0126195 -1.31077e-09 0.207196 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.39626 1.0472 0.698132 0 1.0472 0.349066 0.0872665"/>
+    <key name="step" qpos="-0.0137044 0.0016409 0.206999 1 0 0 0 0 0.523599 0.785398 0.261799 0 0 -0.174533 0 0.174533 0 -0.349066 0 0.261799 0.436332 0 0.523599 0 0"/>
+    <key name="wave" qpos="-0.0137044 0.0016409 0.206999 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.39626 1.0472 0.698132 0 1.0472 0.349066 0.0872665"/>
   </keyframe>
 </mujoco>

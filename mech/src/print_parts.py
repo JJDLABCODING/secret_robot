@@ -45,6 +45,11 @@ def print_pelvis():
 
 
 @model
+def print_board_tray():
+    return lay(robot.board_tray().shape, (0, 0, 0))
+
+
+@model
 def print_neck_frame():
     return lay(upper.neck_frame().shape, (180, 0, 0))
 
@@ -130,7 +135,7 @@ def print_forearm_right():
 
 
 if __name__ == "__main__":
-    for part in (print_link_outer, print_link_inner, print_hip_bracket, print_ankle_yoke, print_foot, print_pelvis,
+    for part in (print_link_outer, print_link_inner, print_hip_bracket, print_ankle_yoke, print_foot, print_pelvis, print_board_tray,
                  print_neck_frame, print_head_base, print_head_dome, print_shoulder_mount, print_shoulder_bracket,
                  print_upper_arm, print_forearm,
                  print_link_outer_right, print_link_inner_right, print_hip_bracket_right, print_ankle_yoke_right,
